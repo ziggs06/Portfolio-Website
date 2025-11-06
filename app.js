@@ -84,11 +84,11 @@ app.post('/emails', async (req, res, next) => {
       );
       console.log('EmailJS: SUCCESS!');
     } catch (emailErr) {
-      if (err instanceof EmailJSResponseStatus) {
-        console.error('EMAILJS FAILED ...', err);
+      if (emailErr instanceof EmailJSResponseStatus) {
+        console.error('EMAILJS FAILED ...', emailErr);
         return;
       }
-      console.log('Error', err);
+      console.log('Error', emailErr);
     }
 
     return res.status(201).send(emailAddr);
@@ -104,6 +104,7 @@ app.post('/emails', async (req, res, next) => {
   - currently returns a minimal 500 response; expand for better diagnostics in dev
 */
 app.use((err, req, res, next) => {
+  console.error(err.stack)
   res.status(500).send('something broke!');
 })
 
@@ -123,6 +124,7 @@ const server = app.listen(port, () => {
   - currently logs errors; consider handling EADDRINUSE explicitly and exiting with a helpful message
 */
 server.on('error', (err) => {
+  console.error(err.stack)
   console.log('express server error', err)
 })
 
